@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShoreSquad — Rally your crew for beach cleanups</title>
+  <meta name="description" content="ShoreSquad — rally your crew, track weather, and organize beach cleanups with maps and social features." />
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">ShoreSquad</h1>
+      <p class="tagline">Rally your crew. Track weather. Clean beaches.</p>
+      <nav aria-label="Primary" class="primary-nav">
+        <button id="planBtn" class="btn btn-primary">Plan Cleanup</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-grid" id="main">
+    <section id="mapArea" class="card map-area" aria-label="Map of meetup points">
+      <h2 class="sr-only">Map</h2>
+      <div id="map" role="application" aria-label="Interactive map" tabindex="0">
+        <!-- Leaflet map initializes here -->
+      </div>
+    </section>
+
+    <aside id="sidebar" class="card sidebar">
+      <section id="search" class="search">
+        <h3>Find a beach</h3>
+        <label for="searchInput" class="sr-only">Search beaches</label>
+        <input id="searchInput" name="searchInput" placeholder="Search for a beach or location" autocomplete="off" />
+        <ul id="searchResults" class="search-results" role="listbox" aria-label="Search results"></ul>
+      </section>
+
+      <section id="weather" class="weather" aria-live="polite">
+        <h3>Weather</h3>
+        <div class="weather-header">
+          <span id="weatherLocation" class="muted">—</span>
+          <button id="weatherRefresh" class="btn small" title="Refresh weather">Refresh</button>
+        </div>
+        <div id="weatherContent" class="weather-content">
+          <p class="muted">Loading local weather...</p>
+        </div>
+        <div id="weatherMeta" class="muted" style="font-size:0.8rem;margin-top:0.5rem"></div>
+      </section>
+
+      <section id="crew" class="crew">
+        <h3>Your Crew</h3>
+        <ul id="crewList" class="crew-list" aria-live="polite">
+          <!-- crew items populate here -->
+        </ul>
+      </section>
+    </aside>
+
+  </main>
+
+  <dialog id="planDialog" aria-labelledby="planTitle">
+    <h2 id="planTitle">Plan a ShoreSquad Cleanup</h2>
+    <form id="planForm">
+      <input type="hidden" id="eventLat" name="eventLat" />
+      <input type="hidden" id="eventLon" name="eventLon" />
+      <div class="form-row">
+        <div class="form-col">
+          <label for="eventName">Event name</label>
+          <input id="eventName" name="eventName" required />
+        </div>
+        <div class="form-col">
+          <label for="eventDate">Date</label>
+          <input type="date" id="eventDate" name="eventDate" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-col">
+          <label for="eventAttendees">Expected attendees</label>
+          <input id="eventAttendees" name="eventAttendees" type="number" min="1" placeholder="e.g. 8" />
+        </div>
+        <div class="form-col">
+          <label for="eventTime">Time (optional)</label>
+          <input id="eventTime" name="eventTime" type="time" />
+        </div>
+      </div>
+
+      <label for="eventNotes">Notes (optional)</label>
+      <textarea id="eventNotes" name="eventNotes" rows="3" placeholder="Meeting point details, supplies, or reminders"></textarea>
+
+      <div class="dialog-actions">
+        <button type="submit" class="btn btn-primary">Save event</button>
+        <button type="button" id="cancelBtn" class="btn">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Leaflet JS (loaded before app.js) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer crossorigin=""></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Node
+node_modules/
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# environment
+.env
+
+# Logs
+npm-debug.log*
